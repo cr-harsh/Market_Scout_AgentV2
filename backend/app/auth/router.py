@@ -59,7 +59,7 @@ def google_login(body: GoogleAuthBody, response: Response, db: Session = Depends
         key=settings.session_cookie_name,
         value=session_token,
         httponly=True,
-        samesite="lax",
+        samesite="none" if settings.environment == "production" else "lax",
         secure=settings.environment == "production",
         max_age=settings.session_ttl_hours * 3600,
         path="/",
