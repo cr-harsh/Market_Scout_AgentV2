@@ -6,12 +6,118 @@
   color-scheme: dark;
 }
 
+html {
+  scroll-behavior: smooth;
+}
+
 body {
   margin: 0;
   font-family: 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
   background-color: #0B101A;
   color: #F8FAFC;
   overflow-x: hidden;
+}
+
+/* Signature Circular Typography & Ambient Keyframes */
+@keyframes spin-slow {
+  from {
+    transform: rotate(0deg);
+  }
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+@keyframes spin-reverse-slower {
+  from {
+    transform: rotate(360deg);
+  }
+  to {
+    transform: rotate(0deg);
+  }
+}
+
+@keyframes radar-sweep {
+  from {
+    transform: rotate(0deg);
+  }
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+@keyframes ambient-drift {
+  0%, 100% {
+    transform: translate3d(0, 0, 0) scale(1);
+    opacity: 0.45;
+  }
+  50% {
+    transform: translate3d(24px, -18px, 0) scale(1.06);
+    opacity: 0.7;
+  }
+}
+
+.animate-spin-slow {
+  animation: spin-slow 28s linear infinite;
+}
+
+.animate-spin-reverse-slower {
+  animation: spin-reverse-slower 44s linear infinite;
+}
+
+.animate-radar-sweep {
+  animation: radar-sweep 8s linear infinite;
+}
+
+.animate-ambient-drift {
+  animation: ambient-drift 14s ease-in-out infinite;
+}
+
+.pause-on-hover:hover .animate-spin-slow,
+.pause-on-hover:hover .animate-spin-reverse-slower {
+  animation-play-state: paused;
+}
+
+.editorial-grid-bg {
+  background-image:
+    linear-gradient(to right, rgba(255, 255, 255, 0.035) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(255, 255, 255, 0.035) 1px, transparent 1px);
+  background-size: 72px 72px;
+}
+
+.hero-outline-text {
+  color: transparent;
+  -webkit-text-stroke: 1.25px rgba(255, 255, 255, 0.19);
+  letter-spacing: -0.04em;
+  line-height: 0.85;
+}
+
+@keyframes letter-float-a {
+  0%, 100% {
+    transform: translate3d(0, 0px, 0) rotate(0deg);
+  }
+  50% {
+    transform: translate3d(0, -14px, 0) rotate(-1.8deg);
+  }
+}
+
+@keyframes letter-float-b {
+  0%, 100% {
+    transform: translate3d(0, 0px, 0) rotate(0deg);
+  }
+  50% {
+    transform: translate3d(0, 14px, 0) rotate(1.8deg);
+  }
+}
+
+.animate-letter-float-a {
+  animation: letter-float-a 5.5s ease-in-out infinite;
+  will-change: transform;
+}
+
+.animate-letter-float-b {
+  animation: letter-float-b 6.5s ease-in-out infinite;
+  will-change: transform;
 }
 
 /* Custom sleek navy/amber scrollbars */
